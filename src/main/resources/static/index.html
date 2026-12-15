@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>StudyMate</title>
+</head>
+<body>
+<h1>StudyMate</h1>
+
+<h3>1. Upload your PDF</h3>
+<form action="/rag/upload" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".pdf" required>
+    <button type="submit">Upload</button>
+</form>
+
+<h3>2. Ask a question</h3>
+<form action="/rag/ask" method="get">
+    <input type="text" name="question" size="60" required>
+    <button type="submit">Ask</button>
+</form>
+</body>
+</html>
