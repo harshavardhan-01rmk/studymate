@@ -45,7 +45,12 @@ public class RagController {
     public String ask(@RequestParam("question") String question) {
         // Step 1: find the 4 chunks closest in meaning to the question
         List<Document> matches = vectorStore.similaritySearch(
-                SearchRequest.builder().query(question).topK(4).build());
+                SearchRequest.builder().query(question).topK(4).similarityThreshold(0.5).build());
+
+        if (matches.isEmpty()) {
+            return "I could not find this in the uploaded documents.";
+        }
+
 
         // Step 2: join their text into one context block
         String context = matches.stream()
