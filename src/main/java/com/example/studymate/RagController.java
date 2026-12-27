@@ -41,7 +41,7 @@ public class RagController {
         return "Stored " + chunks.size() + " chunks";
     }
 
-    @GetMapping("/ask")
+    @GetMapping(value = "/ask", produces = "text/plain;charset=UTF-8")
     public String ask(@RequestParam("question") String question) {
         // Step 1: find the 4 chunks closest in meaning to the question
         List<Document> matches = vectorStore.similaritySearch(
